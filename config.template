@@ -1,0 +1,17 @@
+TRANSCRIBE_INPUT_DIR=/Users/dhakas1/Projects/transcription/input/6-mo_BABIES_LENA_raw
+# Virtual environment (with whisperx + torch) used to run the transcription step
+# WHISPERX_VENV=/path/to/whisperx-venv
+# Apptainer image (with librosa/tensorflow/sklearn/pyAudioAnalysis) used for cry detection
+# CRY_DETECTION_IMAGE=/path/to/cry-detection.sif
+# deep_spectrum.h5 location (default: the copy inside Infant-Crying-Detection/)
+# CRY_DETECTION_MODEL=/path/to/deep_spectrum.h5
+# HF token for the pyannote diarization model (else read from the worker's env)
+# HF_TOKEN=
+# SLURM flags, omitted from the sbatch script when unset:
+# SLURM_ACCOUNT=myproject
+# SLURM_GRES=gpu:a100:1
+# SLURM_PARTITION=batch_gpu
+# SLURM_TIME=2:00:00   # wall time per wav file, scaled by the subject's wav count
+# SLURM_CPUS=8
+# SLURM_MEM=50G
+# SLURM_LOGS=slurm_logs

@@ -1,0 +1,6 @@
+# Copy this file to config.txt (git-ignored) and fill it in.
+# Full address of the folder on the Samba share that directly contains the subject folders (1001, 1002, ...).
+SMB_ADDRESS=smb://smb.example.edu/ShareName/path/to/subjects
+SSH_ADDRESS=your_username@login.accre.vu
+# Absolute directory on the SSH server; subjects land in SSH_DIR/<collection>/<subject>/
+SSH_DIR=/nobackup/userspace/your_username/rawAudio

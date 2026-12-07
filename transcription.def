@@ -1,0 +1,20 @@
+Bootstrap: docker
+From: python:3.11-slim-bookworm
+
+%files
+    pyproject.toml /opt/app/pyproject.toml
+    uv.lock /opt/app/uv.lock
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+    pip install --no-cache-dir uv
+    cd /opt/app
+    # deps only, from the lockfile; the app source is bind-mounted at run time.
+    # torch's PyPI wheels bundle CUDA libs; `apptainer exec --nv` supplies the driver.
+    UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --frozen --no-install-project --no-install-package pyside6 --no-cache
+
+%environment
+    export PATH=/opt/venv/bin:$PATH
+
+%runscript
+    exec /opt/venv/bin/python "$@"
